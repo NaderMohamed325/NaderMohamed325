@@ -53,17 +53,6 @@ exploring:
 
 The backend that connects riders to a fleet of self-driving vehicles. Graduation project, built by a team of 8 under **STMicroelectronics** mentorship.
 
-
-```mermaid
-flowchart LR
-    C[Client apps] <-->|REST| S[Spring Boot API]
-    V[Vehicles] <-->|MQTT| M[Mosquitto broker]
-    M <--> S
-    S <-->|geospatial queries| P[(PostGIS)]
-    S <-->|Pub/Sub, keyspace notifications| R[(Redis)]
-```
-
-
 - **Vehicle communication** runs over MQTT, separate from the REST API that clients use
 - **Location queries** run inside the database with PostGIS
 - **Live state** spreads through Redis Pub/Sub, and keyspace notifications react when keys change or expire
